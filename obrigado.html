@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triagem Registrada | Hospital São Lucas</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="triagem-page">
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-cross">✚</span>
+        <span class="brand-text">Hospital São Lucas</span>
+      </a>
+
+      <input type="checkbox" id="navToggle" class="nav-toggle-check" />
+      <label for="navToggle" class="navbar-toggler" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+
+      <div class="collapse navbar-collapse nav-collapse-css" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="triagem.html">Formulário de Triagem</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ CONFIRMAÇÃO ═══════════════ -->
+  <main class="py-6">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="confirm-card text-center">
+            <div class="confirm-icon">✅</div>
+            <h2 class="confirm-title">Triagem Registrada!</h2>
+            <p class="confirm-body">
+              A ficha do paciente foi enviada com sucesso à equipe clínica.
+              O atendimento seguirá conforme a classificação de risco
+              definida pelo <strong>Protocolo de Manchester</strong>.
+            </p>
+            <hr class="confirm-divider" />
+            <p class="confirm-note">
+              Oriente o paciente a aguardar na sala de espera indicada
+              pela cor da pulseira recebida.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mt-4">
+              <a href="triagem.html" class="btn btn-hero px-5">
+                Nova Triagem &rarr;
+              </a>
+              <a href="index.html" class="btn btn-outline-primary-custom px-5">
+                Voltar ao Início
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <span class="brand-cross me-2">✚</span>
+          <strong>Hospital São Lucas</strong> &mdash; Cuidar é nossa missão.
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <small>Av. da Saúde, 1500 &bull; São Paulo – SP &bull; (11) 3000-0000</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

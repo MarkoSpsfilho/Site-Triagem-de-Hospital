@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triagem | Hospital São Lucas</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="triagem-page">
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-cross">✚</span>
+        <span class="brand-text">Hospital São Lucas</span>
+      </a>
+
+      <!-- Checkbox hack para menu mobile sem JS -->
+      <input type="checkbox" id="navToggle" class="nav-toggle-check" />
+      <label for="navToggle" class="navbar-toggler" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </label>
+
+      <div class="collapse navbar-collapse nav-collapse-css" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="triagem.html">Formulário de Triagem</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ PAGE HEADER ═══════════════ -->
+  <div class="triagem-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col">
+          <span class="badge-pill mb-2">Protocolo Manchester</span>
+          <h1 class="triagem-page-title">Ficha de Triagem</h1>
+          <p class="triagem-page-sub">
+            Preencha todos os campos com atenção. As informações guiarão o
+            atendimento clínico do paciente.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FORM ═══════════════ -->
+  <!--
+    action="obrigado.html" + method="GET" → ao submeter, o navegador
+    valida todos os campos "required" nativamente e só navega se ok.
+    Sem nenhuma linha de JavaScript.
+  -->
+  <main class="py-5">
+    <div class="container">
+      <form id="triagemForm" action="obrigado.html" method="GET">
+
+        <!-- ── BLOCO 1: Dados Pessoais ─────────────────────────── -->
+        <div class="form-block mb-4">
+          <div class="form-block-header">
+            <span class="block-icon">👤</span>
+            <div>
+              <h5 class="block-title">Dados Pessoais</h5>
+              <p class="block-sub">Informações de identificação do paciente</p>
+            </div>
+          </div>
+          <div class="form-block-body">
+
+            <!-- Nome -->
+            <div class="row g-3 mb-3">
+              <div class="col-12">
+                <label for="nomecompleto" class="form-label">
+                  Nome completo <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nomecompleto"
+                  name="nome"
+                  placeholder="Ex.: Maria Aparecida Souza"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Data de nascimento + CPF/RG -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="datanascimento" class="form-label">
+                  Data de nascimento <span class="required">*</span>
+                </label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="datanascimento"
+                  name="nascimento"
+                  required
+                />
+              </div>
+              <div class="col-sm-6">
+                <label for="cpfrg" class="form-label">
+                  CPF ou RG <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cpfrg"
+                  name="cpfrg"
+                  placeholder="000.000.000-00 ou RG"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Telefone + Sexo -->
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="telefone" class="form-label">
+                  Telefone <span class="required">*</span>
+                </label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telefone"
+                  name="telefone"
+                  placeholder="(00) 00000-0000"
+                  required
+                />
+              </div>
+              <div class="col-sm-6">
+                <label for="sexo" class="form-label">
+                  Sexo <span class="required">*</span>
+                </label>
+                <select class="form-select" id="sexo" name="sexo" required>
+                  <option value="" selected disabled>Selecione…</option>
+                  <option value="feminino">Feminino</option>
+                  <option value="masculino">Masculino</option>
+                  <option value="outro">Outro</option>
+                  <option value="nao_informar">Prefiro não informar</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── BLOCO 2: Biossinais ────────────────────────────── -->
+        <div class="form-block mb-4">
+          <div class="form-block-header">
+            <span class="block-icon">❤️</span>
+            <div>
+              <h5 class="block-title">Biossinais</h5>
+              <p class="block-sub">Parâmetros vitais aferidos na recepção</p>
+            </div>
+          </div>
+          <div class="form-block-body">
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6 col-lg-3">
+                <label for="temperatura" class="form-label">
+                  Temperatura (°C) <span class="required">*</span>
+                </label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="temperatura"
+                    name="temperatura"
+                    placeholder="36,5"
+                    min="30"
+                    max="45"
+                    step="0.1"
+                    required
+                  />
+                  <span class="input-group-text">°C</span>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-lg-3">
+                <label for="frequencia" class="form-label">
+                  Freq. Cardíaca <span class="required">*</span>
+                </label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="frequencia"
+                    name="frequencia"
+                    placeholder="80"
+                    min="20"
+                    max="250"
+                    required
+                  />
+                  <span class="input-group-text">bpm</span>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-lg-3">
+                <label for="pressao" class="form-label">
+                  Pressão Arterial <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pressao"
+                  name="pressao"
+                  placeholder="120/80"
+                  pattern="\d{2,3}\/\d{2,3}"
+                  title="Formato: 120/80"
+                  required
+                />
+              </div>
+
+              <div class="col-sm-6 col-lg-3">
+                <label for="saturacao" class="form-label">
+                  Saturação O₂ <span class="required">*</span>
+                </label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="saturacao"
+                    name="saturacao"
+                    placeholder="98"
+                    min="50"
+                    max="100"
+                    required
+                  />
+                  <span class="input-group-text">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Referência visual rápida -->
+            <div class="vitals-reference">
+              <small>
+                <strong>Referência adulto:</strong>
+                Temp. 36–37,5 °C &bull; FC 60–100 bpm &bull; PA 90/60–130/85 mmHg &bull; SpO₂ ≥ 95%
+              </small>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── BLOCO 3: Condições de Saúde ───────────────────── -->
+        <div class="form-block mb-4">
+          <div class="form-block-header">
+            <span class="block-icon">🩺</span>
+            <div>
+              <h5 class="block-title">Condições de Saúde</h5>
+              <p class="block-sub">Histórico e queixas atuais do paciente</p>
+            </div>
+          </div>
+          <div class="form-block-body">
+
+            <!-- Comorbidades -->
+            <fieldset class="mb-4">
+              <legend class="form-label fw-semibold">
+                Comorbidades <span class="text-muted fw-normal">(marque todas que se aplicam)</span>
+              </legend>
+              <div class="row g-2">
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="diabetes" name="comorbidades" value="diabetes" />
+                    <label class="form-check-label" for="diabetes">Diabetes mellitus</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="hipertensao" name="comorbidades" value="hipertensao" />
+                    <label class="form-check-label" for="hipertensao">Hipertensão arterial</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="asma" name="comorbidades" value="asma" />
+                    <label class="form-check-label" for="asma">Asma / DPOC</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="cardio" name="comorbidades" value="cardio" />
+                    <label class="form-check-label" for="cardio">Doença cardiovascular</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="renal" name="comorbidades" value="renal" />
+                    <label class="form-check-label" for="renal">Doença renal crônica</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="oncologico" name="comorbidades" value="oncologico" />
+                    <label class="form-check-label" for="oncologico">Tratamento oncológico</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="gestante" name="comorbidades" value="gestante" />
+                    <label class="form-check-label" for="gestante">Gestante</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="imuno" name="comorbidades" value="imuno" />
+                    <label class="form-check-label" for="imuno">Imunossupressão</label>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-4">
+                  <div class="form-check check-custom">
+                    <input class="form-check-input" type="checkbox" id="nenhuma" name="comorbidades" value="nenhuma" />
+                    <label class="form-check-label" for="nenhuma">Nenhuma</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Sintomas -->
+            <div class="mb-2">
+              <label for="sintomas" class="form-label fw-semibold">
+                Descrição dos Sintomas <span class="required">*</span>
+              </label>
+              <textarea
+                class="form-control"
+                id="sintomas"
+                name="sintomas"
+                rows="4"
+                placeholder="Descreva os sintomas, quando iniciaram, intensidade e localização da dor (se houver)…"
+                required
+              ></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── BLOCO 4: Classificação de Risco ──────────────── -->
+        <div class="form-block mb-4">
+          <div class="form-block-header">
+            <span class="block-icon">🚦</span>
+            <div>
+              <h5 class="block-title">Classificação de Risco</h5>
+              <p class="block-sub">Selecione a cor conforme avaliação clínica</p>
+            </div>
+          </div>
+          <div class="form-block-body">
+
+            <fieldset>
+              <legend class="visually-hidden">Classificação de risco</legend>
+              <div class="risk-radio-group">
+
+                <label class="risk-radio-label risk-label-blue">
+                  <input
+                    type="radio"
+                    name="risco"
+                    value="azul"
+                    class="risk-radio-input"
+                    required
+                  />
+                  <span class="risk-radio-card">
+                    <span class="risk-color-dot dot-blue"></span>
+                    <span class="risk-radio-info">
+                      <strong>Azul</strong>
+                      <small>Não urgente</small>
+                      <em>Aguarda consulta eletiva</em>
+                    </span>
+                  </span>
+                </label>
+
+                <label class="risk-radio-label risk-label-green">
+                  <input
+                    type="radio"
+                    name="risco"
+                    value="verde"
+                    class="risk-radio-input"
+                  />
+                  <span class="risk-radio-card">
+                    <span class="risk-color-dot dot-green"></span>
+                    <span class="risk-radio-info">
+                      <strong>Verde</strong>
+                      <small>Pouco urgente</small>
+                      <em>Atendimento em até 120 min</em>
+                    </span>
+                  </span>
+                </label>
+
+                <label class="risk-radio-label risk-label-yellow">
+                  <input
+                    type="radio"
+                    name="risco"
+                    value="amarelo"
+                    class="risk-radio-input"
+                  />
+                  <span class="risk-radio-card">
+                    <span class="risk-color-dot dot-yellow"></span>
+                    <span class="risk-radio-info">
+                      <strong>Amarelo</strong>
+                      <small>Urgente</small>
+                      <em>Atendimento em até 60 min</em>
+                    </span>
+                  </span>
+                </label>
+
+                <label class="risk-radio-label risk-label-orange">
+                  <input
+                    type="radio"
+                    name="risco"
+                    value="laranja"
+                    class="risk-radio-input"
+                  />
+                  <span class="risk-radio-card">
+                    <span class="risk-color-dot dot-orange"></span>
+                    <span class="risk-radio-info">
+                      <strong>Laranja</strong>
+                      <small>Muito urgente</small>
+                      <em>Atendimento em até 10 min</em>
+                    </span>
+                  </span>
+                </label>
+
+                <label class="risk-radio-label risk-label-red">
+                  <input
+                    type="radio"
+                    name="risco"
+                    value="vermelho"
+                    class="risk-radio-input"
+                  />
+                  <span class="risk-radio-card">
+                    <span class="risk-color-dot dot-red"></span>
+                    <span class="risk-radio-info">
+                      <strong>Vermelho</strong>
+                      <small>Emergência</small>
+                      <em>Atendimento imediato</em>
+                    </span>
+                  </span>
+                </label>
+
+              </div>
+            </fieldset>
+
+          </div>
+        </div>
+
+        <!-- ── AÇÕES ────────────────────────────────────────── -->
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-end align-items-center">
+          <a href="triagem.html" class="btn btn-outline-secondary-custom px-5">
+            Limpar Formulário
+          </a>
+          <button type="submit" class="btn btn-hero px-5">
+            Registrar Triagem &rarr;
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <span class="brand-cross me-2">✚</span>
+          <strong>Hospital São Lucas</strong> &mdash; Cuidar é nossa missão.
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <small>Av. da Saúde, 1500 &bull; São Paulo – SP &bull; (11) 3000-0000</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
